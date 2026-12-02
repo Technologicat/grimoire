@@ -385,3 +385,28 @@ carries a generator of its own, which every port's users can run.
   whatever `main` happens to be is not a principled choice. Until then grimoire syncs from `main`, recording the
   commit.
 - Whether the TypeScript ports share one package, or each carries the core.
+- **Sense ambiguity where a lorebook term is also an ordinary phrase** (raised 2026-12-02). Injection
+  answers "which entry matches this string", not "which sense did the human mean" — and for a slice of the
+  store those come apart. Three classes, and they want different handling:
+  - **Novel coinages** (`aria-worthy design`, `superposition collapse event`, `Chekhov's landmine`): a use
+    is always the lorebook sense. Inject silently, as today.
+  - **Repurposed ordinary phrases** (`jazz`, `maybe-nature`, *je ne sais quoi*, `listening to the
+    architecture sing`): either sense is live and the trigger cannot tell them apart. This is where
+    over-application costs something: applying the coinage to an ordinary use restates the human's intent
+    in the agent's own vocabulary, and that restatement is then history — *context corruption*, exactly the
+    failure the store's own entries describe.
+  - **Deliberate collisions** (`perplexity spike`, `latent space collision`, `EQ`, `co-pter`): the entry's
+    content **is** the interference between the senses, so a rule that forces one reading deletes the entry.
+    Non-collapse is the correct stance here, not a failure to decide.
+  **Proposed shape:** a per-entry `sense:` field taking `coinage | either | both`, set by hand (derivable
+  only partially — the collision class shows up in an entry's own *Connections*, the ordinary-phrase class
+  does not), plus **one** extra line in the injected block, and only for `either`:
+  `grimoire: this term also carries its ordinary sense; apply the entry only if the context calls for it`.
+  The marker belongs inside the injected block because that is the only place an agent is guaranteed to see
+  it. **Not proposed:** injecting both senses every time — context rent on every message to settle a question
+  that rarely matters, and the agent still has to choose.
+  **Host-side companion** (each port's host config, not the core): nothing triggers on the *agent's* text,
+  so when an agent uses one of these terms it should use the entry title verbatim or mark the sense on first
+  use in a session — resolving visibly what the trigger could not decide silently. The pi side is codified in
+  `~/.pi/agent/AGENTS.md` → "A borrowed word carries two meanings"; the Claude Code side would want the same
+  line in its global profile.

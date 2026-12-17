@@ -46,6 +46,10 @@ one file, so `python scripts/build_open_webui.py` inlines the core, `grimoire/le
 a test fails on a generated file that is not current. The build stops on a top-level name defined in two of the
 inlined modules.
 
+## The docs are tested
+
+**The test suite checks the docs** (`tests/test_docs.py`, with `spiritlevel`): every tracked Markdown file's links and tables of contents must resolve. So a push touching only Markdown can fail CI, and is worth watching.
+
 ## Status
 
 All six steps of the brief are built: the sync script, the synced core, and CI running the

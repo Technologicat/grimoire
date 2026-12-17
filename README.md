@@ -9,6 +9,10 @@ lets Claude Code, Open WebUI, pi and LM Studio read the same one.
 
 **Status: early.** All four ports work: Claude Code, Open WebUI, pi and LM Studio.
 
+For my stance on AI contributions, see the [collaboration guidelines](https://github.com/Technologicat/substrate-independent/blob/main/collaboration.md).
+
+We use [semantic versioning](https://semver.org/).
+
 ## Claude Code
 
 A plugin. In Claude Code:

@@ -1,6 +1,6 @@
 # grimoire
 
-The lorebook of [Raven](https://github.com/Technologicat/raven), for other LLM frontends.
+[Raven](https://github.com/Technologicat/raven)'s lorebook for other LLM frontends: Claude Code, Open WebUI, pi, LM Studio
 
 A lorebook gives an LLM the definitions of your own terms when a term comes up in the conversation: your
 coinages, a field's jargon, the special sense you give an ordinary word. The definitions live in a folder of
@@ -9,9 +9,9 @@ lets Claude Code, Open WebUI, pi and LM Studio read the same one.
 
 **Status: early.** All four ports work: Claude Code, Open WebUI, pi and LM Studio.
 
-For my stance on AI contributions, see the [collaboration guidelines](https://github.com/Technologicat/substrate-independent/blob/main/collaboration.md).
-
 We use [semantic versioning](https://semver.org/).
+
+For my stance on AI contributions, see the [collaboration guidelines](https://github.com/Technologicat/substrate-independent/blob/main/collaboration.md).
 
 ## Claude Code
 

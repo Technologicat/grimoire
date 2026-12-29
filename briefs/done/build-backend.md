@@ -54,3 +54,7 @@ work machine, where grimoire was developed, under `~/.claude/projects/<project>/
 - **The absence of a `[tool.pdm]` table says nothing about whether a project uses PDM.** grimoire had none, its dev
   tools being in the standard `[dependency-groups]`, and a scan of the fleet by that test counted it out. `pdm.lock`
   is the test.
+
+*Later the same day*, the ledger generator was set up for PyPI, as `grimoire-lorebook` ("grimoire" being taken
+there). The ports are still installed each into its own frontend, so the point about publishing above holds for
+them.

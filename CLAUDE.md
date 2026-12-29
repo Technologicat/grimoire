@@ -59,6 +59,9 @@ pdm venv create 3.14 && pdm install
   point and `from grimoire import ...` work in the venv.
 - **Re-run it after any edit to the version in `pyproject.toml`**: the editable install keeps the version it
   was installed with.
+- **The ledger generator is published to PyPI as `grimoire-lorebook`**, "grimoire" being taken there; it imports
+  as `grimoire`. A `v*` tag publishes it, through CI's `publish` job and trusted publishing. The ports are not in
+  the package: each is installed into its own frontend.
 - **The backend was hatchling until 2026-12-29**, chosen while the code lived in two folders.
   `briefs/done/build-backend.md` has why, and why it no longer applied.
 

@@ -1,5 +1,5 @@
 [project]
-name = "grimoire"
+name = "grimoire-lorebook"   # "grimoire" is taken on PyPI; the package imports as `grimoire`
 version = "0.1.0.dev0"
 description = "The lorebook of Raven, for other LLM frontends."
 authors = [{ name = "Juha Jeronen", email = "juha.jeronen@jamk.fi" }]
@@ -13,9 +13,8 @@ dependencies = []
 Homepage = "https://github.com/Technologicat/grimoire"
 Repository = "https://github.com/Technologicat/grimoire"
 
-# What installs is the ledger generator: `pipx install git+https://github.com/Technologicat/grimoire`. Each port
-# is installed into its frontend in that frontend's own way, and a user rarely has all four frontends, so there is
-# no one package to publish.
+# What installs is the ledger generator: `pipx install grimoire-lorebook`. The ports are not in the package: each
+# is installed into its frontend in that frontend's own way, and a user rarely has all four frontends.
 [project.scripts]
 grimoire-expand = "grimoire.expand:main"
 

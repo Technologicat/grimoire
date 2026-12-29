@@ -58,7 +58,7 @@ Its settings, what it does and its limitations: [`lmstudio/README.md`](lmstudio/
 Raven, grimoire's generator does the same, asking any OpenAI-compatible LLM server:
 
 ```
-pipx install git+https://github.com/Technologicat/grimoire
+pipx install grimoire-lorebook
 grimoire-expand --lorebook ~/lorebook --url http://localhost:8080
 grimoire-expand --lorebook ~/lorebook --url http://localhost:8080 --language English=forms --language Finnish=stems
 ```

@@ -1,14 +1,14 @@
 # Lint and run the tests across the supported Python versions, and check that the core synced from
-# Raven is unedited.
-#
-# Customized for grimoire: not a distribution, so nothing is built or published; installed with PDM for
-# the dev tools only.
+# Raven is unedited. On a version tag, build the Python package and publish it to PyPI as
+# `grimoire-lorebook`: the ledger generator, `grimoire-expand`. The ports are not in it; each is
+# installed into its own frontend.
 
 name: CI
 
 on:
   push:
     branches: [ main ]
+    tags: ["v*"]           # a version tag triggers the publish job
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -97,3 +97,35 @@ jobs:
         git -C raven fetch -q --depth 1 https://github.com/Technologicat/raven.git "$(cat grimoire/RAVEN_COMMIT)"
     - name: Compare the synced files
       run: python3 scripts/sync_core.py --check --raven raven
+
+  build-dist:
+    needs: [test, typescript, core-unedited]
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.14"
+    - run: pip install build
+    - run: python -m build
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: dist
+        path: dist/
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-dist
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write          # OpenID Connect token for PyPI trusted publishing (no API token)
+    steps:
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: dist
+        path: dist/
+
+    - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+      with:
+        packages-dir: dist/

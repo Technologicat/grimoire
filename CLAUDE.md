@@ -48,12 +48,16 @@ inlined modules.
 
 ## Build and development
 
-**PDM with `pdm-backend`**, as in the rest of the fleet. Python 3.11+; the dev venv is on 3.14. The lock is
-committed. Set up with:
+**Two toolchains, each with a committed lock.** Python, through PDM with `pdm-backend` as in the rest of the
+fleet: 3.11+, the dev venv on 3.14. Node, for the TypeScript core, the pi extension and the LM Studio plugin:
+22.19+, pi's floor. A dev checkout needs both, set up as CI does:
 
 ```bash
-pdm venv create 3.14 && pdm install
+pdm venv create 3.14 && pdm install     # Python: the package, editable, and the dev tools
+npm ci && npm ci --prefix lmstudio      # Node: the root's workspace (ts/core), and LM Studio's own lockfile
 ```
+
+And the checks CI runs: `pdm run ruff check .` and `pdm run pytest`, then `npm run typecheck` and `npm test`.
 
 - **`pdm install` installs grimoire itself, editable**, with the `dev` group. So the `grimoire-expand` entry
   point and `from grimoire import ...` work in the venv.

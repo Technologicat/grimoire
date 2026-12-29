@@ -71,6 +71,12 @@ languages that inflect too much to list every form. The default is English, whol
 - **A run asks only the terms without forms yet**, so an interrupted run is resumed by running it again, and
   after editing the lorebook, a run asks only the edited terms.
 - **The forms belong to one model**: a run with another model asks every term again, into a file of its own.
+- **Then tell the ports two things**, in each one's settings; its README names them:
+  - **Which languages to match by stem**: those run with `=stems`, such as `Finnish`. A port uses stems only
+    for the languages listed there, and lists none by default, so without this the stems are written and never
+    matched.
+  - **Where the forms are**, if not in Raven's folder: a run with `--ledger-dir` writes them elsewhere, and
+    each port's forms folder must then point there too. With the defaults on both sides, nothing needs setting.
 
 ## Plans
 

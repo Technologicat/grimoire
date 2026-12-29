@@ -46,7 +46,10 @@ grimoire's `grimoire-expand` ([grimoire's README](../README.md#inflected-forms))
 ### In a container
 
 The folders must be mounted into the container, read-only will do, and the valves set to where they are mounted:
-`-v ~/lorebook:/lorebook:ro`, and `lorebook_dir` = `/lorebook`. Three things to know:
+`-v ~/lorebook:/lorebook:ro`, and `lorebook_dir` = `/lorebook`. The inflected forms are a folder of their own, on
+the host in `~/.config/raven/librarian/lorebook_expansion`, so mount that too and point `ledger_dir` at it:
+`-v ~/.config/raven/librarian/lorebook_expansion:/lorebook_expansion:ro`, and `ledger_dir` =
+`/lorebook_expansion`. Three things to know:
 
 - **A lorebook folder holding symlinks needs their targets mounted as well**, at the same paths, since a link to a
   host path resolves to nothing inside the container otherwise. A folder of links to glossaries living elsewhere

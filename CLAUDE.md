@@ -65,6 +65,26 @@ pdm venv create 3.14 && pdm install
 - **The backend was hatchling until 2026-12-29**, chosen while the code lived in two folders.
   `briefs/done/build-backend.md` has why, and why it no longer applied.
 
+## Versions
+
+**The version is set in four places, and they agree**, the release's number and the post-release `.dev0` bump
+alike:
+
+- **`pyproject.toml`**: the PyPI package, `grimoire-lorebook`.
+- **`scripts/build_open_webui.py`**: a literal in the frontmatter it writes, which Open WebUI shows. Run the
+  script afterwards, since `open-webui/` is generated from it.
+- **`lmstudio/package.json`**: the LM Studio plugin's manifest.
+- **`ts/core/package.json`**: the TypeScript core. Private, so never published.
+
+**Each spells it in its own ecosystem's form**: `0.1.1.dev0` in `pyproject.toml` and the Open WebUI frontmatter
+(PEP 440), `0.1.1-dev.0` in the `package.json` files, npm requiring semver. Both sort before `0.1.1`.
+
+**The lockfiles record the npm versions too**, so refresh them after editing: `npm install --package-lock-only`
+at the root, whose lockfile holds `ts/core` as a workspace, and the same in `lmstudio/`, which has its own.
+
+**Not versioned**: the Claude Code plugin, which its marketplace installs by commit; the pi extension, installed
+from git; and the plugin's MCP server, whose `SERVER_INFO` says `"0"`.
+
 ## The docs are tested
 
 **The test suite checks the docs** (`tests/test_docs.py`, with `spiritlevel`): every tracked Markdown file's links and tables of contents must resolve. So a push touching only Markdown can fail CI, and is worth watching.

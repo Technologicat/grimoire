@@ -46,6 +46,22 @@ one file, so `python scripts/build_open_webui.py` inlines the core, `grimoire/le
 a test fails on a generated file that is not current. The build stops on a top-level name defined in two of the
 inlined modules.
 
+## Build and development
+
+**PDM drives the environment, over a hatchling build backend.** Python 3.11+; the dev venv is on 3.14. The lock
+is committed. Set up with:
+
+```bash
+pdm venv create 3.14 && pdm install
+```
+
+- **`pdm install` installs grimoire itself, editable**, through hatchling, with the `dev` group. So the
+  `grimoire-expand` entry point and `from grimoire import ...` work in the venv.
+- **Re-run it after any edit to the version in `pyproject.toml`**: the editable install keeps the version it
+  was installed with.
+- **There is no `[tool.pdm]` table**, since the dev tools are in the standard `[dependency-groups]`. So a
+  look for one is no test of whether a project uses PDM; `pdm.lock` is.
+
 ## The docs are tested
 
 **The test suite checks the docs** (`tests/test_docs.py`, with `spiritlevel`): every tracked Markdown file's links and tables of contents must resolve. So a push touching only Markdown can fail CI, and is worth watching.

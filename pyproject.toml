@@ -19,12 +19,12 @@ Repository = "https://github.com/Technologicat/grimoire"
 grimoire-expand = "grimoire.expand:main"
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
 
-[tool.hatch.build.targets.wheel]
-packages = ["grimoire"]
-exclude = ["grimoire/tests"]
+[tool.pdm.build]
+includes = ["grimoire/"]
+excludes = ["grimoire/tests"]
 
 [dependency-groups]
 dev = [

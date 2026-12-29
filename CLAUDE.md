@@ -48,19 +48,19 @@ inlined modules.
 
 ## Build and development
 
-**PDM drives the environment, over a hatchling build backend.** Python 3.11+; the dev venv is on 3.14. The lock
-is committed. Set up with:
+**PDM with `pdm-backend`**, as in the rest of the fleet. Python 3.11+; the dev venv is on 3.14. The lock is
+committed. Set up with:
 
 ```bash
 pdm venv create 3.14 && pdm install
 ```
 
-- **`pdm install` installs grimoire itself, editable**, through hatchling, with the `dev` group. So the
-  `grimoire-expand` entry point and `from grimoire import ...` work in the venv.
+- **`pdm install` installs grimoire itself, editable**, with the `dev` group. So the `grimoire-expand` entry
+  point and `from grimoire import ...` work in the venv.
 - **Re-run it after any edit to the version in `pyproject.toml`**: the editable install keeps the version it
   was installed with.
-- **There is no `[tool.pdm]` table**, since the dev tools are in the standard `[dependency-groups]`. So a
-  look for one is no test of whether a project uses PDM; `pdm.lock` is.
+- **The backend was hatchling until 2026-12-29**, chosen while the code lived in two folders.
+  `briefs/done/build-backend.md` has why, and why it no longer applied.
 
 ## The docs are tested
 

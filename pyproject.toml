@@ -1,6 +1,6 @@
 [project]
 name = "grimoire-lorebook"   # "grimoire" is taken on PyPI; the package imports as `grimoire`
-version = "0.1.0"
+version = "0.1.1.dev0"
 description = "The lorebook of Raven, for other LLM frontends."
 authors = [{ name = "Juha Jeronen", email = "juha.jeronen@jamk.fi" }]
 readme = "README.md"

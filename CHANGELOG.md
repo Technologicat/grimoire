@@ -6,6 +6,10 @@ This project adheres to [semantic versioning](https://semver.org/). Dates are IS
 
 ---
 
+## 0.1.1 (in progress)
+
+*No user-visible changes yet.*
+
 ## 0.1.0 — Words of power — 2026-12-29
 
 The first release: Raven's lorebook for four other LLM frontends, reading the same folder of Markdown definitions.

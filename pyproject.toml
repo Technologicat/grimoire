@@ -14,7 +14,8 @@ Homepage = "https://github.com/Technologicat/grimoire"
 Repository = "https://github.com/Technologicat/grimoire"
 
 # What installs is the ledger generator: `pipx install git+https://github.com/Technologicat/grimoire`. Each port
-# is installed into its frontend in that frontend's own way.
+# is installed into its frontend in that frontend's own way, and a user rarely has all four frontends, so there is
+# no one package to publish.
 [project.scripts]
 grimoire-expand = "grimoire.expand:main"
 

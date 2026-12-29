@@ -41,8 +41,10 @@ work machine, where grimoire was developed, under `~/.claude/projects/<project>/
 - **The editable install works**: `pdm install` points `grimoire` at the source tree, and the 186 tests pass.
 - **The lock did not change.**
 - **The sdist did change, and nothing uses it**: hatchling's held the whole repository, 80 files with every port;
-  pdm-backend's holds the package, the top-level docs and `tests/`, 12 files. grimoire is not built or published by
-  CI, and `pipx install git+…` builds a wheel from the checkout.
+  pdm-backend's holds the package, the top-level docs and `tests/`, 12 files. grimoire is not published: each port
+  is installed into its frontend in that frontend's own way, and a user rarely has all four frontends, so there is
+  no one thing to install (Juha, 2026-12-29). The ledger generator installs with `pipx install git+…`, which builds
+  a wheel from the checkout.
 
 ## Two things worth knowing next time
 
